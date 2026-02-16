@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            min-height: 4rem;
+        }
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        input {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            width: 250px;
+        }
+        button {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        button:active { transform: scale(0.95); }
+        .btn-greet { background: #48bb78; color: #fff; }
+        .btn-shout { background: #ed8936; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="greeting">Hello, World!</h1>
+        <div class="input-group">
+            <input type="text" id="nameInput" placeholder="Enter a name..." autofocus>
+            <button class="btn-greet" onclick="sendGreet()">Greet</button>
+            <button class="btn-shout" onclick="sendShout()">Shout!</button>
+        </div>
+    </div>
+    <script>
+        const input = document.getElementById('nameInput');
+        const greeting = document.getElementById('greeting');
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendGreet();
+        });
+
+        async function sendGreet() {
+            const name = input.value || 'World';
+            const res = await fetch(`/api/greet?name=${encodeURIComponent(name)}`);
+            const data = await res.json();
+            greeting.textContent = data.message;
+        }
+
+        async function sendShout() {
+            const name = input.value || 'World';
+            const res = await fetch(`/api/shout?name=${encodeURIComponent(name)}`);
+            const data = await res.json();
+            greeting.textContent = data.message;
+        }
+    </script>
+</body>
+</html>
