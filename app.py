@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, render_template, request
-from hello import greet
+from hello import greet, reverse_greet
 
 app = Flask(__name__)
 
@@ -19,6 +19,12 @@ def api_greet():
 def api_shout():
     name = request.args.get("name", "World")
     return jsonify({"message": greet(name).upper()})
+
+
+@app.route("/api/reverse")
+def api_reverse():
+    name = request.args.get("name", "World")
+    return jsonify({"message": reverse_greet(name)})
 
 
 if __name__ == "__main__":

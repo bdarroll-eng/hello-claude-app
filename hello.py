@@ -5,6 +5,10 @@ def greet(name="World"):
     return f"Hello, {name}!"
 
 
+def reverse_greet(name="World"):
+    return f"Hello, {name[::-1]}!"
+
+
 def main():
     parser = argparse.ArgumentParser(description="Greet someone!")
     parser.add_argument("name", nargs="?", default="World", help="Name to greet")

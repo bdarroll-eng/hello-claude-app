@@ -27,3 +27,10 @@ def test_api_shout():
     response = client.get("/api/shout?name=Claude")
     assert response.status_code == 200
     assert response.get_json() == {"message": "HELLO, CLAUDE!"}
+
+
+def test_api_reverse():
+    client = app.test_client()
+    response = client.get("/api/reverse?name=Claude")
+    assert response.status_code == 200
+    assert response.get_json() == {"message": "Hello, edualC!"}

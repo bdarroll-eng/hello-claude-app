@@ -49,6 +49,7 @@
         button:active { transform: scale(0.95); }
         .btn-greet { background: #48bb78; color: #fff; }
         .btn-shout { background: #ed8936; color: #fff; }
+        .btn-reverse { background: #9f7aea; color: #fff; }
     </style>
 </head>
 <body>
@@ -58,6 +59,7 @@
             <input type="text" id="nameInput" placeholder="Enter a name..." autofocus>
             <button class="btn-greet" onclick="sendGreet()">Greet</button>
             <button class="btn-shout" onclick="sendShout()">Shout!</button>
+            <button class="btn-reverse" onclick="sendReverse()">Reverse!</button>
         </div>
     </div>
     <script>
@@ -78,6 +80,13 @@
         async function sendShout() {
             const name = input.value || 'World';
             const res = await fetch(`/api/shout?name=${encodeURIComponent(name)}`);
+            const data = await res.json();
+            greeting.textContent = data.message;
+        }
+
+        async function sendReverse() {
+            const name = input.value || 'World';
+            const res = await fetch(`/api/reverse?name=${encodeURIComponent(name)}`);
             const data = await res.json();
             greeting.textContent = data.message;
         }

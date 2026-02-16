@@ -1,4 +1,4 @@
-from hello import greet
+from hello import greet, reverse_greet
 
 
 def test_greet_default():
@@ -11,3 +11,11 @@ def test_greet_with_name():
 
 def test_greet_empty_string():
     assert greet("") == "Hello, !"
+
+
+def test_reverse_greet():
+    assert reverse_greet("Claude") == "Hello, edualC!"
+
+
+def test_reverse_greet_default():
+    assert reverse_greet() == "Hello, dlroW!"
